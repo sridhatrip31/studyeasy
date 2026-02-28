@@ -1,0 +1,188 @@
+/* Reset and base styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Dark theme background - full viewport */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+  color: #e8e8e8;
+  line-height: 1.6;
+}
+
+/* Center the card on the page */
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Main card - dark with subtle shadow and rounded corners */
+.card {
+  background: #1e293b;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  padding: 2.5rem;
+  max-width: 700px;
+  width: 100%;
+}
+
+/* Title */
+.card h1 {
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+/* Input group - flex layout with gap */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Text input - rounded, padded */
+.input-group input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #f1f5f9;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.input-group input::placeholder {
+  color: #64748b;
+}
+
+.input-group input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Dropdown - matching style */
+.input-group select {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #f1f5f9;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.input-group select:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.input-group select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Button - rounded with hover effect */
+.input-group button {
+  padding: 12px 24px;
+  border-radius: 10px;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.input-group button:hover:not(:disabled) {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+.input-group button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.input-group button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Error message */
+.error {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+/* Output area - darker shade to stand out */
+.output {
+  background: #0f172a;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  word-wrap: break-word;
+  border: 1px solid #334155;
+}
+
+/* Bold headings in output */
+.output strong {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+/* Links in output */
+.output a {
+  color: #60a5fa;
+  text-decoration: none;
+}
+
+.output a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive - stack inputs on smaller screens */
+@media (min-width: 640px) {
+  .input-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .input-group input {
+    min-width: 200px;
+  }
+
+  .input-group select {
+    width: auto;
+    min-width: 160px;
+  }
+
+  .input-group button {
+    width: auto;
+  }
+}
